@@ -6,7 +6,7 @@ const LangContext = createContext(null);
 
 function initialLang() {
   try {
-    const saved = localStorage.getItem(STORAGE_KEY);
+    const saved = sessionStorage.getItem(STORAGE_KEY);
     if (saved in content) return saved;
   } catch { /* stockage indisponible */ }
   return 'fr';
@@ -22,7 +22,7 @@ export function LangProvider({ children, navigationOnly = false }) {
     document.title = data.ui.pageTitle;
     document.querySelector('meta[name="description"]')?.setAttribute('content', data.ui.pageDescription);
     }
-    try { localStorage.setItem(STORAGE_KEY, lang); } catch { /* ignoré */ }
+    try { sessionStorage.setItem(STORAGE_KEY, lang); } catch { /* ignoré */ }
   }, [lang, data, navigationOnly]);
 
   const value = useMemo(() => ({ lang, setLang, data, ui: data.ui }), [lang, data]);

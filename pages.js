@@ -1,3 +1,4 @@
+import details from './page-details.js';
 import { readFileSync } from 'node:fs';
 import { links, legal } from './src/navigation.js';
 import { posts } from './src/posts.js';
@@ -54,7 +55,7 @@ try{selectLanguage(localStorage.getItem('ndaoo-lang')==='en'?'en':'fr')}catch(e)
       `Blog / ${tag} · ${Math.ceil(words/210)} min de lecture`);
   });
   const info=(path,title,lead,sections,related)=>page(path,title,lead,
-    '<article>'+sections.map(([h,p])=>`<h2>${h}</h2><p>${p}</p>`).join('')+
+    '<article>'+[...sections,...(details[path]||[])].map(([h,p])=>`<h2>${h}</h2><p>${p}</p>`).join('')+
     '<p><a href="/#contact">Parler de votre projet ↗</a></p></article>'+grid(related.map(i=>posts[i])));
   info('/services/','Nos services','Choisissez un point de départ selon ce qui ralentit votre équipe.',[
     ['Gestion commerciale et Dolibarr','Vos ventes, livraisons et stocks divergent ? Nous cartographions les mouvements, préparons les références et testons la reprise sur un dépôt avant de former les utilisateurs. Une commande témoin permet de contrôler chaque étape.'],
@@ -78,11 +79,11 @@ try{selectLanguage(localStorage.getItem('ndaoo-lang')==='en'?'en':'fr')}catch(e)
     <h2>Édition et direction de la publication</h2><p>NGUEKI Moise Donald · NDAOO<br>${mail('moise@ndaoo.com')}</p>
     <h2>Contact commercial</h2><p>${mail('contact@ndaoo.com')}</p>
     <h2>Infrastructure</h2><p>Prestataire indiqué par l’éditeur : <a href="https://www.ovhcloud.com/">OVH</a>. Déploiement et diffusion des pages : <a href="https://vercel.com/">Vercel</a>.</p>
-    <h2>Contenus</h2><p>Pour signaler une erreur ou demander une autorisation de reproduction, adressez la page concernée à la direction de publication.</p>
+    <h2>Identification des demandes</h2><p>Pour une question concernant ce site, ?crivez au responsable de publication en indiquant le titre de la page et son adresse. Pour une demande commerciale, utilisez contact@ndaoo.com et d?crivez votre activit? ainsi que le processus ? am?liorer. Le formulaire de contact pr?pare un message dans votre messagerie. L?envoi reste ? confirmer par vos soins.</p><h2>Contenus</h2><p>Pour signaler une erreur ou demander une autorisation de reproduction, adressez la page concernée à la direction de publication.</p>
     <a href="/confidentialite/">Politique de confidentialité</a></article>`);
   page('/confidentialite/','Politique de confidentialité','Comment NDAOO traite vos demandes et quels services interviennent pendant votre visite.',`<article>
     <h2>Vos demandes</h2><p>Le formulaire prépare un courriel avec votre nom, votre adresse et votre message dans votre application de messagerie. NDAOO reçoit ces informations lorsque vous envoyez le courriel. Elles servent à répondre et à suivre le projet avec vous. Limitez votre message aux éléments nécessaires. Pour toute question sur la conservation de votre échange, écrivez à l’éditeur.</p>
-    <h2>Navigation</h2><p>La page d’accueil mémorise la langue choisie dans le stockage local du navigateur sous la clé ndaoo-lang. Vous pouvez effacer cette préférence dans les données du site. Les requêtes vers Vercel et, sur l’accueil, Google Fonts transmettent des informations techniques dont l’adresse IP et les caractéristiques du navigateur.</p>
+    <h2>Navigation</h2><p>La page d’accueil mémorise la langue choisie dans le stockage de session du navigateur sous la clé ndaoo-lang. Vous pouvez effacer cette préférence dans les données du site. Les requêtes vers Vercel et, sur l’accueil, Google Fonts transmettent des informations techniques dont l’adresse IP et les caractéristiques du navigateur.</p>
     <h2>Google AdSense et cookies publicitaires</h2><p>La page d’accueil charge Google AdSense. Google et d’autres fournisseurs tiers peuvent utiliser des cookies ou identifiants pour sélectionner et mesurer des annonces. Selon vos choix, Google et ses partenaires peuvent personnaliser ces annonces à partir de vos visites précédentes sur ce site et sur d’autres sites.</p>
     <p>Vous pouvez désactiver la personnalisation dans <a href="https://myadcenter.google.com/">Mes préférences publicitaires Google</a>, gérer les cookies dans votre navigateur et consulter <a href="https://policies.google.com/technologies/partner-sites?hl=fr">les informations de Google sur les sites partenaires</a>.</p>
     <h2>Accès, correction et suppression</h2><p>Pour demander l’accès à vos informations, leur rectification, leur suppression ou vous opposer à leur utilisation, contactez NGUEKI Moise Donald à ${mail('moise@ndaoo.com')} en précisant la demande concernée.</p></article>`);

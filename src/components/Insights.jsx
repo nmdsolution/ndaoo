@@ -10,6 +10,6 @@ export default function Insights() {
       <a key={slug} className="card reveal" href={'/blog/'+slug+'/'} style={{'--i':i}}>
         <strong>0{i+1} / {tag} ↗</strong><h3>{title}</h3><p>{intro}</p>
       </a>)}</div>
-    <a href="/blog/" className="btn btn--dark">{fr ? 'Tous les guides' : 'All guides'}</a>
+    <a href="/blog/" className="btn btn--dark">{fr ? 'Voir les 10 guides' : 'Browse all 10 guides'}</a>
   </div></section>;
 }
