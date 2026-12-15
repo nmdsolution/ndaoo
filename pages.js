@@ -21,10 +21,18 @@ function buildPages() {
 <title>${escape(title)} | NDAOO</title><meta name="description" content="${escape(lead)}">
 <link rel="canonical" href="${origin+path}"><link rel="icon" href="/favicon.svg">
 <style>${css}</style></head><body>
-<header><nav><a class="brand" href="/" aria-label="NDAOO ? Accueil"><img src="${darkLogo}" alt="NDAOO" width="140"></a>${nav(links)}<a href="/#contact">Contact ↗</a></nav></header>
+<div class="site-top"><div><a href="mailto:contact@ndaoo.com">contact@ndaoo.com</a><span><b>?</b> <span data-fr="Cameroun ? FR / EN" data-en="Cameroon ? FR / EN">Cameroun ? FR / EN</span></span></div></div><header class="site-header"><nav aria-label="Navigation principale"><a class="brand" href="/" aria-label="NDAOO ? Accueil"><img src="${darkLogo}" alt="NDAOO" width="140"></a>${nav(links)}<a href="/#contact">Contact ↗</a></nav></header>
 <main><div class="mast"><div><small>${category}</small><h1>${escape(title)}</h1><p>${escape(lead)}</p></div></div>
 <div class="wrap">${body}</div></main>
-<footer><nav><a class="brand" href="/" aria-label="NDAOO ? Accueil"><img src="${lightLogo}" alt="NDAOO" width="140"></a>${nav(legal)}${mail('contact@ndaoo.com')}</nav></footer></body></html>`);
+<footer><nav><a class="brand" href="/" aria-label="NDAOO ? Accueil"><img src="${lightLogo}" alt="NDAOO" width="140"></a>${nav(legal)}${mail('contact@ndaoo.com')}</nav></footer><script>
+function selectLanguage(lang){
+document.querySelectorAll('[data-fr]').forEach(el=>el.textContent=el.dataset[lang]);
+document.querySelectorAll('[data-lang]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.lang===lang)));
+try{localStorage.setItem('ndaoo-lang',lang)}catch(e){}
+}
+document.querySelectorAll('[data-lang]').forEach(el=>el.addEventListener('click',()=>selectLanguage(el.dataset.lang)));
+try{selectLanguage(localStorage.getItem('ndaoo-lang')==='en'?'en':'fr')}catch(e){}
+</script></body></html>`);
   }
   page('/blog/','Le carnet des PME','Des guides de terrain pour organiser les ventes, déployer un logiciel ou tester une idée avec votre équipe.',grid(posts),'NDAOO / BLOG');
   posts.forEach(([slug,tag,title,intro],index)=>{
