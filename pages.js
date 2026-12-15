@@ -2,6 +2,9 @@ import { readFileSync } from 'node:fs';
 import { links, legal } from './src/navigation.js';
 import { posts } from './src/posts.js';
 
+const darkLogo = 'data:image/png;base64,' + readFileSync('src/assets/logo-dark.png').toString('base64');
+const lightLogo = 'data:image/png;base64,' + readFileSync('src/assets/logo-light.png').toString('base64');
+
 const origin = 'https://www.ndaoo.com';
 const nav = items => items.map(([path,label]) => `<a href="${path}">${label}</a>`).join('');
 const escape = str => str.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
@@ -18,10 +21,10 @@ function buildPages() {
 <title>${escape(title)} | NDAOO</title><meta name="description" content="${escape(lead)}">
 <link rel="canonical" href="${origin+path}"><link rel="icon" href="/favicon.svg">
 <style>${css}</style></head><body>
-<header><nav><a class="brand" href="/">NDAOO<span>.</span></a>${nav(links)}<a href="/#contact">Contact ↗</a></nav></header>
+<header><nav><a class="brand" href="/" aria-label="NDAOO ? Accueil"><img src="${darkLogo}" alt="NDAOO" width="140"></a>${nav(links)}<a href="/#contact">Contact ↗</a></nav></header>
 <main><div class="mast"><div><small>${category}</small><h1>${escape(title)}</h1><p>${escape(lead)}</p></div></div>
 <div class="wrap">${body}</div></main>
-<footer><nav><a class="brand" href="/">NDAOO<span>.</span></a>${nav(legal)}${mail('contact@ndaoo.com')}</nav></footer></body></html>`);
+<footer><nav><a class="brand" href="/" aria-label="NDAOO ? Accueil"><img src="${lightLogo}" alt="NDAOO" width="140"></a>${nav(legal)}${mail('contact@ndaoo.com')}</nav></footer></body></html>`);
   }
   page('/blog/','Le carnet des PME','Des guides de terrain pour organiser les ventes, déployer un logiciel ou tester une idée avec votre équipe.',grid(posts),'NDAOO / BLOG');
   posts.forEach(([slug,tag,title,intro],index)=>{
