@@ -298,3 +298,38 @@ main, .footer { position: relative; z-index: 1; }
 @media (max-width: 600px) {
   .cols-2, .cols-3, .cols-4, .phases { grid-template-columns: 1fr; }
   .phase::before { display: none; }}
+
+.header__link {padding-inline:12px}
+.header__link:after {content:'';display:block;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.header__link:is(:hover,:focus-visible):after {transform:scaleX(1)}
+.hero {isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 16% 45%,#203550,transparent 62%),#090f1b}
+.halo {position:absolute;width:min(43vw,580px);aspect-ratio:1;top:50%;left:0;transform:translateY(-50%);pointer-events:none}
+.halo i {position:absolute;inset:0;border:1px solid #96cbff33;border-radius:50%}
+.halo i:nth-child(2){inset:9%;animation-direction:reverse;animation-duration:17s}
+.halo i:nth-child(3){inset:19%;animation-duration:12s}
+.halo i:after{content:'';position:absolute;top:50%;left:-4px;width:8px;height:8px;border-radius:50%;background:#ff8430;box-shadow:0 0 18px 4px #ff690077}
+.journal strong {display:block;color:#a94300;margin-bottom:22px}
+.journal .card {border-top:3px solid var(--accent);background:#f4f6fa}
+.journal .card:hover {box-shadow:0 15px 40px #18324b21}
+.footer__grid {overflow-wrap:anywhere}
+.form a{text-decoration:underline}
+@media(max-width:992px){.halo{left:51%;width:80vw;opacity:.44;top:12%}}
+@media(prefers-reduced-motion:no-preference){
+ .halo i {animation-name:orbit;animation-duration:25s;animation-iteration-count:infinite;animation-timing-function:linear}
+ .journal .card.is-done:hover{transform:translateY(-6px)}
+}
+@keyframes orbit {to{transform:rotate(360deg)}}
+.constellation {position:absolute;left:0;top:50%;transform:translateY(-50%);width:min(43vw,580px);height:auto}
+.industry__body strong {font-size:clamp(24px,2.45vw,38px);overflow-wrap:anywhere}
+#contact {scroll-margin-top:84px}
+@media(min-width:993px){
+ .hero__content,.contact__content {max-width:56%}
+ .hero h1 {font-size:clamp(46px,4.85vw,74px)}
+ .constellation,.halo {width:44%}
+}
+@media(max-width:992px){
+ .constellation {display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}

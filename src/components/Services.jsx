@@ -15,7 +15,7 @@ export default function Services() {
             </article>
           ))}
         </div>
-        <a href="#contact" className="btn btn--dark">{ui.allServices}</a>
+        <a href="/services/" className="btn btn--dark">{ui.allServices}</a>
       </div>
     </section>
   );
