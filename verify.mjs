@@ -8,7 +8,7 @@ const origin='https://www.ndaoo.com';
 const read=path=>fs.readFileSync('dist'+path,'utf8');
 const xml=new JSDOM(read('/sitemap.xml'),{contentType:'application/xml'});
 const urls=new Set(Array.from(xml.window.document.querySelectorAll('loc'),el=>el.textContent));
-assert.equal(urls.size,1+links.length+legal.length+posts.length);
+assert.equal(urls.size,new Set(["/",...links.map(l=>l[0]),...legal.map(l=>l[0])]).size+posts.length);
 for(const [path] of [...links,...legal]) assert(urls.has(origin+path));
 for(const url of urls){
   const path=new URL(url).pathname;

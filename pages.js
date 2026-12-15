@@ -14,13 +14,13 @@ const mail = address => `<a href="mailto:${address}">${address}</a>`;
 
 function buildPages() {
   const files = new Map();
-  const css = readFileSync('editorial.css','utf8');
+  const css = readFileSync('editorial.css','utf8') + '\n' + readFileSync('shared-header.css','utf8');
   function page(path,title,lead,body,category='NDAOO / CAMEROUN') {
     files.set(path,`<!doctype html><html lang="fr"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${escape(title)} | NDAOO</title><meta name="description" content="${escape(lead)}">
 <link rel="canonical" href="${origin+path}"><link rel="icon" href="/favicon.svg">
-<style>${css}</style></head><body>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600;700&display=swap" rel="stylesheet"><style>${css}</style></head><body>
 <div class="site-top"><div><a href="mailto:contact@ndaoo.com">contact@ndaoo.com</a><span><b>?</b> <span data-fr="Cameroun ? FR / EN" data-en="Cameroon ? FR / EN">Cameroun ? FR / EN</span></span></div></div><header class="site-header"><nav aria-label="Navigation principale"><a class="brand" href="/" aria-label="NDAOO ? Accueil"><img src="${darkLogo}" alt="NDAOO" width="140"></a>${nav(links)}<a href="/#contact">Contact ↗</a></nav></header>
 <main><div class="mast"><div><small>${category}</small><h1>${escape(title)}</h1><p>${escape(lead)}</p></div></div>
 <div class="wrap">${body}</div></main>
@@ -93,8 +93,11 @@ try{selectLanguage(localStorage.getItem('ndaoo-lang')==='en'?'en':'fr')}catch(e)
 }
 
 export default function editorial() {
+ let headerEntry; let building=false;
   return {
     name:'ndaoo-editorial',
+    configResolved(config){building=config.command==="build";},
+    buildStart() { if(building) headerEntry = this.emitFile({type:"chunk",id:"src/editorial-header.jsx"}); },
     configureServer(server) {
       server.middlewares.use((req,res,next)=>{
         const path=req.url.split('?')[0];
@@ -108,7 +111,9 @@ export default function editorial() {
       });
     },
     generateBundle(){
-      for(const [path,source] of buildPages()){
+      for(const [path,original] of buildPages()){
+        let source=original;
+        if(path.endsWith("/")) source=source.replace(/<div class="site-top">[\s\S]*?<\/header>/, '<div id="shared-header"></div>').replace(/<script>[\s\S]*?<\/script>/, "").replace("</body>", '<script type="module" src="/'+this.getFileName(headerEntry)+'"></script></body>');
         const fileName=path.slice(1)+(path.endsWith('/')?'index.html':'');
         this.emitFile({type:'asset',fileName,source});
       }

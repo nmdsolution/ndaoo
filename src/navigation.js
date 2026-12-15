@@ -1,4 +1,5 @@
 export const links = [
+  ['/', 'Accueil', 'Home'],
   ['/services/', 'Nos services', 'Services'],
   ['/secteurs/', 'Secteurs', 'Industries'],
   ['/a-propos/', 'À propos', 'About'],

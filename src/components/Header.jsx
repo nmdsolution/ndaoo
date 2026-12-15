@@ -9,14 +9,14 @@ export default function Header() {
   return (
     <header className="header" onKeyDown={e => { if (e.key === "Escape") setMobile(false); }}>
       <div className="container header__bar">
-        <a href="#top" className="header__logo" aria-label={ui.home}>
+        <a href="/" className="header__logo" aria-label={ui.home}>
           <img src={logo} alt="NDAOO" />
         </a>
         <nav className={`header__nav ${mobile ? 'is-open' : ''}`} aria-label={ui.mainNav}>
           {links.map(([path, fr, en]) => (
             <a className="header__link" key={path} href={path}>{lang === 'fr' ? fr : en}</a>
           ))}
-          <a className="btn btn--dark header__cta" href="#contact" onClick={() => setMobile(false)}>
+          <a className="btn btn--dark header__cta" href="/#contact" onClick={() => setMobile(false)}>
             {ui.contactUs}
           </a>
           <div className="lang" role="group" aria-label={ui.language}>

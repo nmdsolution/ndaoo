@@ -333,3 +333,7 @@ main, .footer { position: relative; z-index: 1; }
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+.header .btn{display:inline-block;border:2px solid transparent;border-radius:999px;font-weight:500;transition:.2s;background:var(--black);color:white}.header nav{width:auto;margin:0;font-weight:400;flex-wrap:nowrap}.header a{text-decoration:none}.header__bar{width:min(1240px,100% - 48px);margin-inline:auto}.header__logo{flex-shrink:0}.header h1{letter-spacing:normal}
+@media(max-width:991px){.header__burger{display:flex}.header__nav{display:none!important;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--cream);padding:24px;gap:16px}.header__nav.is-open{display:flex!important}.header__nav .header__cta,.header__nav .lang{margin-left:0}}
+.header__link{padding-inline:12px}
