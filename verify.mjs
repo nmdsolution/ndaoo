@@ -14,7 +14,11 @@ for(const url of urls){
   const path=new URL(url).pathname;
   const doc=new JSDOM(read(path+'index.html'),{url}).window.document;
   assert.equal(doc.querySelector('[rel=canonical]').href,url);
-  if(path==='/') continue;
+  const ads=doc.querySelectorAll('script[src*="adsbygoogle.js?client=ca-pub-4889779736004771"]');
+  assert.equal(ads.length,1,'AdSense '+path);
+  assert(doc.head.contains(ads[0]),'AdSense hors head '+path);
+  assert(!doc.querySelector('meta[name=robots][content*=noindex]'),'noindex '+path);
+  if(path==='/'){ assert(doc.getElementById('root').textContent.trim().split(/\s+/).length>300,'accueil non prérendu'); continue; }
   assert.equal(doc.querySelectorAll('h1').length,1);
   for(const a of doc.links){
     if(a.origin!==origin) continue;

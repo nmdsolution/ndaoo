@@ -20,12 +20,13 @@ function buildPages() {
     files.set(path,`<!doctype html><html lang="fr"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${escape(title)} | NDAOO</title><meta name="description" content="${escape(lead)}">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4889779736004771" crossorigin="anonymous"></script>
 <link rel="canonical" href="${origin+path}"><link rel="icon" href="/favicon.svg">
 <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600;700&display=swap" rel="stylesheet"><style>${css}</style></head><body>
-<div class="site-top"><div><a href="mailto:contact@ndaoo.com">contact@ndaoo.com</a><span><b>?</b> <span data-fr="Cameroun ? FR / EN" data-en="Cameroon ? FR / EN">Cameroun ? FR / EN</span></span></div></div><header class="site-header"><nav aria-label="Navigation principale"><a class="brand" href="/" aria-label="NDAOO ? Accueil"><img src="${darkLogo}" alt="NDAOO" width="140"></a>${nav(links)}<a href="/#contact">Contact ↗</a></nav></header>
+<div class="site-top"><div><a href="mailto:contact@ndaoo.com">contact@ndaoo.com</a><span><span data-fr="Cameroun · FR / EN" data-en="Cameroon · FR / EN">Cameroun · FR / EN</span></span></div></div><header class="site-header"><nav aria-label="Navigation principale"><a class="brand" href="/" aria-label="NDAOO · Accueil"><img src="${darkLogo}" alt="NDAOO" width="140"></a>${nav(links)}<a href="/#contact">Contact ↗</a></nav></header>
 <main><div class="mast"><div><small>${category}</small><h1>${escape(title)}</h1><p>${escape(lead)}</p></div></div>
 <div class="wrap">${body}</div></main>
-<footer><nav><a class="brand" href="/" aria-label="NDAOO ? Accueil"><img src="${lightLogo}" alt="NDAOO" width="140"></a>${nav(legal)}${mail('contact@ndaoo.com')}</nav></footer><script>
+<footer><nav><a class="brand" href="/" aria-label="NDAOO · Accueil"><img src="${lightLogo}" alt="NDAOO" width="140"></a>${nav(legal)}${mail('contact@ndaoo.com')}</nav></footer><script>
 function selectLanguage(lang){
 document.querySelectorAll('[data-fr]').forEach(el=>el.textContent=el.dataset[lang]);
 document.querySelectorAll('[data-lang]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.lang===lang)));
@@ -79,7 +80,7 @@ try{selectLanguage(localStorage.getItem('ndaoo-lang')==='en'?'en':'fr')}catch(e)
     <h2>Édition et direction de la publication</h2><p>NGUEKI Moise Donald · NDAOO<br>${mail('moise@ndaoo.com')}</p>
     <h2>Contact commercial</h2><p>${mail('contact@ndaoo.com')}</p>
     <h2>Infrastructure</h2><p>Prestataire indiqué par l’éditeur : <a href="https://www.ovhcloud.com/">OVH</a>. Déploiement et diffusion des pages : <a href="https://vercel.com/">Vercel</a>.</p>
-    <h2>Identification des demandes</h2><p>Pour une question concernant ce site, ?crivez au responsable de publication en indiquant le titre de la page et son adresse. Pour une demande commerciale, utilisez contact@ndaoo.com et d?crivez votre activit? ainsi que le processus ? am?liorer. Le formulaire de contact pr?pare un message dans votre messagerie. L?envoi reste ? confirmer par vos soins.</p><h2>Contenus</h2><p>Pour signaler une erreur ou demander une autorisation de reproduction, adressez la page concernée à la direction de publication.</p>
+    <h2>Identification des demandes</h2><p>Pour une question concernant ce site, écrivez au responsable de publication en indiquant le titre de la page et son adresse. Pour une demande commerciale, utilisez contact@ndaoo.com et décrivez votre activité ainsi que le processus à améliorer. Le formulaire de contact prépare un message dans votre messagerie. L’envoi reste à confirmer par vos soins.</p><h2>Contenus</h2><p>Pour signaler une erreur ou demander une autorisation de reproduction, adressez la page concernée à la direction de publication.</p>
     <a href="/confidentialite/">Politique de confidentialité</a></article>`);
   page('/confidentialite/','Politique de confidentialité','Comment NDAOO traite vos demandes et quels services interviennent pendant votre visite.',`<article>
     <h2>Vos demandes</h2><p>Le formulaire prépare un courriel avec votre nom, votre adresse et votre message dans votre application de messagerie. NDAOO reçoit ces informations lorsque vous envoyez le courriel. Elles servent à répondre et à suivre le projet avec vous. Limitez votre message aux éléments nécessaires. Pour toute question sur la conservation de votre échange, écrivez à l’éditeur.</p>
